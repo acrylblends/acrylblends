@@ -146,6 +146,22 @@ screenshot (`docs/screenshot.png` at `ref`), page and start command. Precedence
 for one id: an official entry in `registry/blends/` wins, then a pull-request
 listing, then automatic discovery (a repository with the same id is skipped).
 
+### Automatic listing from npm
+
+GitHub repository search reads names, descriptions and topics, not package.json,
+but npm's registry search reads package.json keywords. So the same sync run
+also queries `https://registry.npmjs.org/-/v1/search?text=keywords:acrylblends-blend`
+(all pages, 250 per request). Each hit's `package.links.repository` is resolved
+to its GitHub `owner/repo` (https, git+https, ssh, `github:owner/repo` forms),
+the repository is read through the GitHub API, and it runs through the exact
+same validation as a topic hit: latest release or newest tag, `blend.yaml`,
+`acryl.template.json`, `package.json`, and placement from the repo's
+`acrylblends-category-<slug>` / `acrylblends-subcategory-<slug>` keywords or
+`blend.yaml` metadata. A package whose repository link names another host or
+none is skipped with its reason; a repository already found by topic or in the
+organization is not validated twice. The hit needs no topic, so a Blend
+published to npm with the keyword appears as community within the hour.
+
 No new file, no second index, no change to `sync-products.ts` or the
 `41 * * * *` schedule. Official entries keep their home in
 `registry/blends/<id>/` of the site repository.
@@ -166,13 +182,14 @@ No new file, no second index, no change to `sync-products.ts` or the
 - Old framework content is removed from main in one commit: the README points to
   `acryldev/acryl/tree/main/framework` and the `framework-final` tag, and the
   LICENSE stays. History is not rewritten.
-- New files: `README.md` (what a Blend is, both ways to list one, official and
-  community, how long until it appears), `CONTRIBUTING.md` (the pull request
-  steps, CI checks, review rules: open-source licence, starts with
+- New files: `README.md` (what a Blend is, the three ways to list one: pull
+  request here, repository topic and npm keyword, official and community, how
+  long until each appears), `CONTRIBUTING.md` (the pull request steps, CI
+  checks, review rules: open-source licence, starts with
   `npm create @acryldev/blends`, a screenshot, a category from the taxonomy, no
   secrets), `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`,
   `.github/workflows/validate.yml`, `scripts/validate.ts`, `scripts/listing.ts`
-  with its test, and `blends/README.md`.
+  with its test, `package.json` (the `yaml` parser), and `blends/README.md`.
 
 ## Proof plan
 
@@ -186,3 +203,9 @@ No new file, no second index, no change to `sync-products.ts` or the
    against that branch and `registry/catalog.json` lists the Blend with
    `listing: "pull-request"`, without deploying production.
 5. The test entry is removed afterwards.
+
+Tests: the site repository covers the listing file parser, its taxonomy
+placement and the full listing check against a fake GitHub reader, the catalog
+entry it makes, and the npm search parsing against a recorded npm search
+response (`scripts/lib/fixtures/npm-search-acrylblends-blend.json`); this
+repository covers its own listing parser and placement.
