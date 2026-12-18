@@ -1,0 +1,13 @@
+{
+  "name": "acryl-blends-registry",
+  "private": true,
+  "type": "module",
+  "description": "ACRYL BLENDS REGISTRY: list a Blend by pull request.",
+  "scripts": {
+    "validate": "bun scripts/validate.ts",
+    "test": "bun test scripts"
+  },
+  "dependencies": {
+    "yaml": "2.9.0"
+  }
+}

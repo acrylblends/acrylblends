@@ -1,0 +1,153 @@
+name: Suggest a new Blend
+description: A Blend you wish existed in the ACRYL BLENDS REGISTRY, for people who do not build it themselves.
+title: "Blend suggestion: "
+labels: ["blend-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ACRYL BLENDS REGISTRY lists starting points for ACRYL apps. Suggest a Blend you wish existed: what it should do, who it is for, and the category it belongs in. Someone who builds it can turn the suggestion into a listing.
+        Building one yourself? See the README for the three ways to add a Blend.
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What is it for?
+      description: One or two lines on what the Blend should do.
+    validations:
+      required: true
+  - type: textarea
+    id: users
+    attributes:
+      label: Who uses it?
+      description: The people or teams who would start an app from this Blend, and what they do with it.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: One of the 100 categories of the taxonomy at https://acrylblends.github.io/blends
+      options:
+        - "System"
+        - "Application"
+        - "Business"
+        - "Developer"
+        - "AI"
+        - "Data"
+        - "Analytics"
+        - "Cloud"
+        - "DevOps"
+        - "Networking"
+        - "Cybersecurity"
+        - "Internet"
+        - "Media"
+        - "3D / CAD / Design"
+        - "Scientific & Engineering"
+        - "Industrial"
+        - "Robotics"
+        - "Embedded / IoT"
+        - "Automotive"
+        - "Aerospace / Aviation"
+        - "Geographic"
+        - "Education"
+        - "Healthcare"
+        - "Finance & Fintech"
+        - "Legal"
+        - "Government / Public Sector"
+        - "Military / Defense"
+        - "Retail"
+        - "E-commerce"
+        - "Marketing"
+        - "Sales"
+        - "Customer Service"
+        - "Logistics"
+        - "Travel"
+        - "Hospitality"
+        - "Real Estate"
+        - "Architecture / Construction"
+        - "Agriculture"
+        - "Energy"
+        - "Telecom"
+        - "Gaming"
+        - "Entertainment"
+        - "Social"
+        - "Creator"
+        - "Publishing"
+        - "Office Automation"
+        - "Low-code / No-code"
+        - "Automation"
+        - "Search & Retrieval"
+        - "Knowledge"
+        - "Simulation"
+        - "Virtualization"
+        - "Remote Computing"
+        - "Storage"
+        - "Distributed Systems"
+        - "Messaging Infrastructure"
+        - "Middleware"
+        - "Runtime"
+        - "Libraries & Frameworks"
+        - "API / SDK"
+        - "Integration"
+        - "Mobile"
+        - "Desktop"
+        - "Web"
+        - "Terminal"
+        - "Extended Reality"
+        - "Human-Computer Interaction"
+        - "Localization"
+        - "Accessibility"
+        - "Backup / Recovery"
+        - "Compliance / Governance"
+        - "Blockchain"
+        - "Decentralized"
+        - "Peer-to-Peer"
+        - "Content Management"
+        - "File"
+        - "Digital Asset Management"
+        - "Identity"
+        - "Authentication"
+        - "Cryptographic"
+        - "Operating / Management Consoles"
+        - "Monitoring"
+        - "Optimization"
+        - "Scheduling"
+        - "Workflow"
+        - "Document"
+        - "Research"
+        - "Information Management"
+        - "Personal"
+        - "Home"
+        - "Utilities"
+        - "Emulation"
+        - "Compatibility"
+        - "Licensing / Distribution"
+        - "Software Marketplaces"
+        - "Plugin / Extension Ecosystems"
+        - "Software Factories"
+        - "Self-modifying / Adaptive"
+        - "Autonomous"
+        - "Meta-software"
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: Must-have features
+      description: The few things the Blend has to do to be useful.
+    validations:
+      required: true
+  - type: textarea
+    id: similar
+    attributes:
+      label: Similar apps you know (optional)
+      description: Anything like it, so a builder can see the shape.
+    validations:
+      required: false
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: Help test
+      options:
+        - label: I am willing to help test this Blend when one exists.
+          required: false

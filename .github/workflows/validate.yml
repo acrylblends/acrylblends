@@ -1,0 +1,63 @@
+name: ACRYL BLENDS REGISTRY - validate
+
+# Every blends/<id>.yaml in a pull request and on main is checked: the schema, the repository and ref exist, the Blend's blend.yaml is valid
+# and names a licence, its acryl.template.json and package.json are a startable app without install scripts, the category is in the
+# taxonomy, and npm create @acryldev/blends makes an app from it. See CONTRIBUTING.md.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-listings:
+    name: ACRYL BLENDS REGISTRY - validate listings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      # The format library, from ACRYL's source at the pinned commit the site's registry checks use.
+      - uses: actions/checkout@v4
+        with:
+          repository: acryldev/acryl
+          ref: f5e3b76409b06bc43f2ae5a8f462e6ed78711c10
+          path: .acryl
+          sparse-checkout: runtime/blends-core
+      - run: bun install --production
+        working-directory: .acryl/runtime/blends-core
+      # The taxonomy, official owners, blocklist and official index the Blends site publishes from.
+      - uses: actions/checkout@v4
+        with:
+          repository: acrylblends/acrylblends.github.io
+          path: .site
+          sparse-checkout: |
+            /src/lib/content.ts
+            /official-owners.json
+            /blocklist.json
+            /registry/index.json
+          sparse-checkout-cone-mode: false
+      - run: bun install --frozen-lockfile
+      - name: ACRYL BLENDS REGISTRY - unit tests
+        run: bun test scripts
+      - name: ACRYL BLENDS REGISTRY - validate blends/*.yaml
+        run: bun scripts/validate.ts blends --sources "$RUNNER_TEMP/sources.txt"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BLENDS_CORE: ${{ github.workspace }}/.acryl/runtime/blends-core/src
+          SITE: ${{ github.workspace }}/.site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ACRYL BLENDS REGISTRY - every listing starts with npm create @acryldev/blends
+        run: |
+          if [ -s "$RUNNER_TEMP/sources.txt" ]; then
+            cd "$RUNNER_TEMP"
+            n=0
+            while IFS= read -r source; do
+              n=$((n + 1))
+              npm create @acryldev/blends@latest "listed-$n" -- --from "$source" -y
+              rm -rf "listed-$n"
+            done < "$RUNNER_TEMP/sources.txt"
+          fi

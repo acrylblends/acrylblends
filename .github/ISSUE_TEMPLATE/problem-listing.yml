@@ -1,0 +1,25 @@
+name: Problem with a listed Blend
+description: Report something wrong with a Blend listed in the ACRYL BLENDS REGISTRY.
+title: "Problem: "
+body:
+  - type: input
+    id: blend
+    attributes:
+      label: Blend id
+      description: "The id shown on its page on https://acrylblends.github.io/blends (for example owner.name), or its blends/<id>.yaml file."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: "What is wrong: a broken repository or release, a wrong category, a missing or non-open-source licence, harmful content, or something else."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: "How to see the problem, with links and the command that failed when there is one."
+    validations:
+      required: true

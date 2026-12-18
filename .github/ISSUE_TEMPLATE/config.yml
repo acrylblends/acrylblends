@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Publish a Blend: the guide"
+    url: https://acrylblends.github.io/docs/blends/building-and-publishing/publish-to-acrylblends
+    about: "The three ways to list a Blend (pull request here, GitHub topic, npm keyword) and what each needs."
+  - name: "ACRYL Blends store"
+    url: https://acrylblends.github.io/blends
+    about: "Browse the listed Blends and the 100-category taxonomy."

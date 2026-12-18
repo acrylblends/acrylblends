@@ -1,0 +1,7 @@
+# Example listing for the ACRYL BLENDS REGISTRY. Files starting with _ are ignored by the checks and the sync.
+# Copy this file to blends/<id>.yaml, where <id> is metadata.id in your Blend's blend.yaml, and edit the values.
+
+repository: owner/repo        # the public GitHub repository that holds your Blend (owner/repo)
+ref: v0.1.0                   # a tag, or a full 40-character commit sha; a branch is refused
+category: Application         # a taxonomy category, by name or address slug (https://acrylblends.github.io/blends)
+subcategory: Productivity     # optional: a subcategory of that category, by name or address slug

@@ -187,9 +187,12 @@ No new file, no second index, no change to `sync-products.ts` or the
   long until each appears), `CONTRIBUTING.md` (the pull request steps, CI
   checks, review rules: open-source licence, starts with
   `npm create @acryldev/blends`, a screenshot, a category from the taxonomy, no
-  secrets), `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`,
-  `.github/workflows/validate.yml`, `scripts/validate.ts`, `scripts/listing.ts`
-  with its test, `package.json` (the `yaml` parser), and `blends/README.md`.
+  secrets), the add-a-Blend (also the default) and update-a-Blend pull request
+  templates, structured issue forms to suggest a new Blend (label
+  `blend-request`) and report a problem with a listed Blend, `.github/workflows/validate.yml`,
+  `scripts/validate.ts`, `scripts/listing.ts` with its test, `package.json`
+  (the `yaml` parser), `blends/README.md` and `blends/_example.yaml` (files
+  starting with `_` are ignored by the checks and the sync).
 
 ## Proof plan
 
